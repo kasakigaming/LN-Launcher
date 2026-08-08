@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'" />
+  <title>LN Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="titlebar-drag">
+      <span class="brand">LN <span class="brand-sub">LAUNCHER</span></span>
+      <nav class="crumbs" id="crumbs"></nav>
+    </div>
+    <div class="titlebar-actions">
+      <button class="win-btn" id="btnMin" title="Minimize">–</button>
+      <button class="win-btn" id="btnMax" title="Maximize">▢</button>
+      <button class="win-btn danger" id="btnClose" title="Close">✕</button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div class="toast-stack" id="toasts"></div>
+
+  <div class="modal-backdrop hidden" id="defenderModal">
+    <div class="modal">
+      <h2>⚠ Before you continue</h2>
+      <p class="muted">
+        Windows Defender (or any other antivirus) will very likely flag and delete these files.
+        Add an exclusion for the game folder first, otherwise the fix will be removed right after
+        it is installed and the game will not launch.
+      </p>
+      <p class="muted">Continue anyway?</p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="btnDefenderNo">Cancel</button>
+        <button class="btn" id="btnDefenderYes">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

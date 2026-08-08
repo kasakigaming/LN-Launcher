@@ -1,0 +1,53 @@
+{
+  "name": "ln-launcher",
+  "version": "1.0.0",
+  "description": "LN Launcher - Bypass + Online Fix",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder"
+  },
+  "author": "LN",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "7zip-bin": "^5.2.0",
+    "node-7z": "^3.0.0",
+    "node-unrar-js": "^2.0.2"
+  },
+  "build": {
+    "appId": "com.lnlauncher.app",
+    "productName": "LN Launcher",
+    "directories": {
+      "output": "dist"
+    },
+    "asarUnpack": [
+      "node_modules/7zip-bin/**/*"
+    ],
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icons/app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "LN Launcher",
+      "artifactName": "LN-Launcher-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "LN-Launcher-${version}-portable.${ext}"
+    }
+  }
+}
