@@ -12,6 +12,7 @@
 
 const NEXUS_API_URLS = [
   'https://nexus-images.pages.dev/api',
+  'https://nexus-images-2.pages.dev/api',
   'https://nexus-worker-mirror.pages.dev/api',
   'https://nexus-worker-mirror.pages.dev'
 ];

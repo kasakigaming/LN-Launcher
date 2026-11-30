@@ -261,6 +261,32 @@ async function installBypass({ appId, gameName, destination }, report = () => {}
   return { ok: true };
 }
 
+// Hosts that serve the archive straight from the share URL (no API dance).
+const DIRECT_DOWNLOAD_HOSTS = new Set(['files.catbox.moe', 'catbox.moe']);
+
+/**
+ * Resolves a catalog URI to { link, name, headers }, picking the right strategy
+ * for the host: GoFile needs a token handshake, while catbox and similar hosts
+ * are already direct links.
+ */
+async function resolveOnlineFixUri(uri, gameName) {
+  if (gofile.parseGoFileId(uri)) {
+    return gofile.resolve(uri);
+  }
+
+  const { hostname, pathname } = new URL(uri);
+  if (DIRECT_DOWNLOAD_HOSTS.has(hostname.replace(/^www\./, ''))) {
+    const name = decodeURIComponent(path.basename(pathname)) || `${gameName}.zip`;
+    return {
+      link: uri,
+      name,
+      headers: { 'User-Agent': 'Mozilla/5.0' }
+    };
+  }
+
+  throw new Error(`Unsupported host: ${hostname}`);
+}
+
 /**
  * ONLINE FIX — the catalog ships file-host share links. Each candidate URI is
  * tried in order so a dead mirror falls through to the next one.
@@ -280,10 +306,7 @@ async function installOnlineFix({ uris, gameName, destination }, report = () => 
     try {
       report({ stage: 'listing', message: `Resolving link ${i + 1}/${candidates.length}...` });
 
-      if (!gofile.parseGoFileId(uri)) {
-        throw new Error(`Unsupported host: ${new URL(uri).hostname}`);
-      }
-      const resolved = await gofile.resolve(uri);
+      const resolved = await resolveOnlineFixUri(uri, gameName);
 
       archivePath = path.join(destination, resolved.name || `${gameName}.zip`);
       await forceDelete(archivePath);

@@ -1,6 +1,6 @@
 {
   "name": "ln-launcher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LN Launcher - Bypass + Online Fix",
   "main": "src/main/main.js",
   "scripts": {
